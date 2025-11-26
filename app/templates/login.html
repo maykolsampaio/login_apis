@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Login - Atividade HTTP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-body">
+
+    <div class="login-box">
+
+        <h2>Login</h2>
+
+            <p class="erro">{{ erro }}</p>
+            <p class="tentativas">Número de tentativas: {{ tentativas }}</p>
+
+        <form method="POST" action="?tentativa=1">
+            <div class="horizontal">
+                <label>Email:</label>
+                <input type="email" name="email" required placeholder="Digite seu email">
+            </div>
+            <div class="horizontal">
+                <label>Senha:</label>
+                <input type="password" name="senha" required placeholder="Iniciais do nome">
+            </div>
+            <button type="submit">Entrar</button>
+        </form>
+
+
+    </div>
+
+</body>
+</html>

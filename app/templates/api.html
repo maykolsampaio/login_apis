@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Dados da API</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="api-body">
+
+    <h1>Dados da API Escolhida</h1>
+
+    <div id="conteudo" class="conteudo-api">
+        <p>Carregando dados...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='api.js') }}"></script>
+</body>
+</html>

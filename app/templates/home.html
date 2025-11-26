@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-body">
+
+    <h1 class="welcome-message">Bem-vindo!</h1>
+
+    <p class="mensagem">
+        <br>
+        Agora você pode acessar as funcionalidades protegidas do sistema.
+    </p>
+
+    <br><br>
+
+    <a class="btn-sair" href="{{ url_for('logout') }}">Sair</a>
+
+</body>
+</html>

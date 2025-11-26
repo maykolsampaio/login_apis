@@ -1,0 +1,135 @@
+/* ---------- Página de Login ---------- */
+
+.login-body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eef3f8;
+    font-family: Arial, sans-serif;
+}
+
+.login-box {
+    background: white;
+    padding: 30px;
+    width: 320px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #aaa;
+    text-align: center;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+}
+
+.horizontal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.login-box label {
+    display: inline-block;
+    width: 80px;
+    text-align: left;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+
+.login-box input {
+    width: calc(100% - 90px);
+    padding: 10px;
+    margin: 10px 0 10px 5px;
+    border-radius: 4px;
+    border: 1px solid #aaa;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+    background: #0066ff;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #004ecc;
+}
+
+.erro {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.info {
+    font-size: 13px;
+    margin-top: 15px;
+    color: #555;
+}
+
+/* ---------- Página Home ---------- */
+
+.home-body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f5f5f5;
+    padding-top: 50px;
+    height: 100vh;
+}
+
+.home-body h1 {
+    font-size: 32px;
+}
+
+.mensagem {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+}
+.card-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+/* ---------- Botão de Sair ---------- */
+
+.btn-sair {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #cc0000;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn-sair:hover {
+    background: #a30000;
+}
+
+/* ---------- Cartão de Informações ---------- */
+.welcome-message {
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            animation: fadeOut 5s forwards;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
