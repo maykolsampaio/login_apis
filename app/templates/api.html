@@ -1,19 +1,16 @@
-<!doctype html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <title>Dados da API</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% extends "base.html" %}
 
-<body class="api-body">
+{% block title %}Dados da API{% endblock %}
+
+{% block body_class %}api-body{% endblock %}
+
+{% block content %}
 
     <h1>Dados da API Escolhida</h1>
 
     <div id="conteudo" class="conteudo-api">
         <p>Carregando dados...</p>
     </div>
+{% endblock %}
 
-    <script src="{{ url_for('static', filename='api.js') }}"></script>
-</body>
-</html>
+{% block scripts %}<script src="{{ url_for('static', filename='api.js') }}"></script>{% endblock %}

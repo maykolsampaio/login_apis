@@ -1,0 +1,26 @@
+Matheus Fernandes 
+Carlos Eduardo 
+Victor Emanoel
+
+1. request.args
+
+request.args representa os valores que são enviados na própria URL quando alguém acessa uma página ou faz 
+uma requisição. Esses valores aparecem depois de um ponto de interrogação na URL e servem para passar informações 
+simples, como filtros, buscas ou números de página. Quando você vê uma URL com algo como “?busca=carros&pagina=3”, esses 
+dados podem ser lidos por meio de request.args. Em resumo, é uma forma de o navegador enviar pequenas informações junto 
+com o endereço acessado.
+
+2. request.form
+
+request.form representa os dados que o usuário envia através de um formulário em um site, normalmente quando o botão
+de enviar é pressionado. Esses dados não aparecem na URL, pois são enviados no corpo da requisição, geralmente usando
+o método POST. É usado para capturar informações como nome, senha, email ou qualquer dado digitado em campos de 
+formulário. Sempre que uma pessoa preenche um formulário e envia, os valores digitados ficam disponíveis em request.form.
+
+3. request.headers
+
+request.headers representa um conjunto de informações adicionais enviadas automaticamente pelo navegador 
+ou pelo aplicativo que está fazendo a requisição. Esses dados descrevem detalhes da conexão, como o tipo de
+conteúdo que está sendo enviado, o idioma preferido do usuário, informações sobre o navegador utilizado e 
+até dados de autenticação, como tokens. Eles não são digitados pelo usuário; fazem parte da estrutura da 
+requisição HTTP. Em resumo, os headers servem para informar detalhes sobre como a requisição deve ser interpretada.

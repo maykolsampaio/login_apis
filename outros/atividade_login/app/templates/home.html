@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <!-- Define a codificação de caracteres para suportar acentos. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Configura a página para se adaptar a celulares (responsiva). -->
+    <title>Home</title>
+    <!-- O texto que aparece na aba do navegador. -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Conecta a página aos estilos (CSS). -->
+</head>
+<body>
+    <div class="container">
+        <!-- O bloco principal (a caixa branca) que centraliza o conteúdo. -->
+        <h1>Informações da Sessão</h1>
+        <!-- O título principal da página. -->
+        
+        <p class="success-line">Login realizado com sucesso!</p>
+        <!-- Mensagem verde de sucesso. -->
+
+        <p>Tentativas de login falhas: **{{ tentativas_falhas }}**</p>
+        <!-- Mostra quantas vezes o usuário errou o login (valor vindo do Python). -->
+        
+        <hr>
+        <!-- Desenha uma linha divisória. -->
+
+        <h2 class="section-title">Parâmetros da URL (Query Params / Args)</h2>
+        <!-- Título para a seção de dados vindos do endereço da página (URL). -->
+        <table>
+            <!-- Início da tabela de dados da URL. -->
+            <thead>
+                <tr>
+                    <th>Chave</th>
+                    <!-- Cabeçalho da coluna: nome do parâmetro. -->
+                    <th>Valor (request.args)</th>
+                    <!-- Cabeçalho da coluna: valor do parâmetro lido pelo Flask. -->
+                </tr>
+            </thead>
+            <tbody>
+                {% for key, value in args_raw.items() %}
+                <!-- Comando do Flask: Repete o bloco abaixo para cada parâmetro que veio na URL. -->
+                <tr>
+                    <td>{{ key }}</td>
+                    <!-- Exibe o nome do parâmetro (ex: 'tentativas'). -->
+                    <td>{{ value }}</td>
+                    <!-- Exibe o valor do parâmetro (ex: '0'). -->
+                </tr>
+                {% else %}
+                <!-- Se não houver nenhum parâmetro na URL: -->
+                <tr>
+                    <td colspan="2">Nenhum outro parâmetro na URL.</td>
+                    <!-- Mostra esta mensagem em duas colunas. -->
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <hr>
+        <!-- Desenha outra linha divisória. -->
+
+        <h2 class="section-title">Cabeçalhos (Headers)</h2>
+        <!-- Título para a seção de Cabeçalhos HTTP. -->
+        <table>
+            <!-- Início da tabela de Cabeçalhos. -->
+            <thead>
+                <tr>
+                    <th>Header</th>
+                    <!-- Cabeçalho da coluna: nome do Cabeçalho (ex: User-Agent). -->
+                    <th>Valor (request.headers)</th>
+                    <!-- Cabeçalho da coluna: valor do Cabeçalho. -->
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>User-Agent</td>
+                    <!-- Nome do Cabeçalho que identifica o navegador do usuário. -->
+                    <td>{{ user_agent }}</td>
+                    <!-- Valor lido do User-Agent (vindo do Python). -->
+                </tr>
+                <tr>
+                    <td>Host</td>
+                    <!-- Nome do Cabeçalho que mostra o endereço do servidor. -->
+                    <td>{{ host }}</td>
+                    <!-- Valor lido do Host (vindo do Python). -->
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="{{ url_for('logout') }}" class="btn logout-btn">Sair</a>
+        <!-- Cria um link (botão grande azul escuro) que leva à função 'logout' no Python. -->
+    </div>
+</body>
+</html>

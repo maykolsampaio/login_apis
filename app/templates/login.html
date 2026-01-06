@@ -1,12 +1,10 @@
-<!doctype html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <title>Login - Atividade HTTP</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% extends "base.html" %}
 
-<body class="login-body">
+{% block title %}Login - Atividade HTTP{% endblock %}
+
+{% block body_class %}login-body{% endblock %}
+
+{% block content %}
 
     <div class="login-box">
 
@@ -15,7 +13,8 @@
             <p class="erro">{{ erro }}</p>
             <p class="tentativas">Número de tentativas: {{ tentativas }}</p>
 
-        <form method="POST" action="?tentativa=1">
+        <form method="POST" action="{{ url_for('login') }}">
+            <input type="hidden" name="tentativas" value="{{ tentativas }}">
             <div class="horizontal">
                 <label>Email:</label>
                 <input type="email" name="email" required placeholder="Digite seu email">
@@ -28,7 +27,5 @@
         </form>
 
 
-    </div>
-
-</body>
-</html>
+    </div> 
+{% endblock %}

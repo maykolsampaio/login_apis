@@ -1,0 +1,260 @@
+ATIVIDADE DE PESQUISA 2° informática "B"
+
+
+Alunas: 
+- Jádylla Sophia
+- Emily Vitória
+- Sayete Nascimento
+
+
+O que é `request.args`? (parte depois do ?)
+
+É um objeto no Flask que pega os parâmetros da URL.
+
+Para que serve?
+
+Pegar dados da URL 
+
+python
+
+ex.: URL: http://site.com/busca?termo=python&pagina=2  # quando é mais de um valor separa por '&'
+
+@app.route('/busca')
+def busca():
+    termo = request.args.get('termo')        # 'python'
+    pagina = request.args.get('pagina', 1)   # 2   (obs.: se não houver conteudo na variável 'pagina', o conteudo exibido será '1')
+
+
+Como usar:
+
+Método básico
+
+python
+
+request.args.get('nome_do_parametro') # 'get' é a função da biblioteca 'request' que procura pela variável na requisição
+
+Com valor padrão
+
+python
+
+Se não existir, usa o valor padrão
+pagina = request.args.get('pagina', 1)
+
+
+Pegar lista de valores
+python
+ex.: URL: ?categoria=tech&categoria=science
+
+categorias = request.args.getlist('categoria')  --> ['tech', 'science']  mais de 1 valor 'getlist', apenas 1 valor 'get'
+
+
+Exemplos rápidos:
+
+python
+ http://localhost:5000/usuario?nome=João&idade=30
+
+nome = request.args.get('nome')      --> 'João'
+idade = request.args.get('idade')    --> '30'
+
+ http://localhost:5000/produtos?ordenar=preco
+
+ordenar_por = request.args.get('ordenar')  --> 'preco'
+
+
+Resumo:
+
+- Pega parâmetros da URL (`?chave=valor`)
+- Valores opcionais - não dá erro se não existir
+- Fácil de usar - só precisa do `.get()`
+
+É essencial para criar URLs dinâmicas e APIs 
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+O que é `request.form`?
+
+É um objeto no Flask que pega dados de formulários HTML (enviados via POST).
+
+Para que serve?
+
+Pegar dados de formulários
+
+html
+<!-- Formulário HTML -->
+<form method='POST' action="/login">
+    <input type="text" name="usuario">
+    <input type="password" name="senha">
+    <button type="submit">Enviar</button>
+</form>
+
+
+python
+@app.route('/login', methods=['POST'])
+def login():
+    usuario = request.form.get('usuario')  # Dados do formulário
+    senha = request.form.get('senha')
+
+
+Como usar:
+
+Método básico
+python
+request.form.get('nome_do_campo')
+
+
+Com valor padrão
+python
+email = request.form.get('email', 'sem@email.com')
+
+
+Pegar lista de valores
+
+python
+interesses = request.form.getlist('interesse')
+
+
+Exemplos práticos:
+
+Formulário de contato
+
+python
+@app.route('/contato', methods=['POST'])
+def contato():
+    nome = request.form.get('nome')
+    email = request.form.get('email')
+    mensagem = request.form.get('mensagem')
+    
+    return f'Obrigado, {nome}! Mensagem recebida.'
+
+
+Cadastro de usuário
+
+python
+@app.route('/cadastro', methods=['POST'])
+def cadastro():
+    usuario = request.form.get('usuario')
+    senha = request.form.get('senha')
+    newsletter = request.form.get('newsletter')  # 'on' se marcado
+    
+    return f'Usuário {usuario} criado!'
+
+
+## Diferença principal:
+
+| `request.args`                  | `request.form`               
+-----------------------------------------------------------------                              
+| GET - Parâmetros da URL         |POST - Dados de formulários 
+| `?nome=valor`                   |`<input name="nome">`
+|  Visível na URL                 | NÃO visível na URL
+
+Resumo:
+- Pega dados de formulários HTML
+- Só funciona com método 'POST'
+- Dados ficam escondidos (não aparecem na URL)
+- Mesma sintaxe do `request.args`
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+O que é `request.headers`?
+
+É um objeto no Flask que pega os cabeçalhos HTTP da requisição.
+
+Para que serve?
+
+Pegar informações da requisição
+
+python
+@app.route('/')
+def home():
+    user_agent = request.headers.get('User-Agent')  # Navegador do usuário
+    ip = request.headers.get('X-Forwarded-For')     # IP do cliente
+
+
+Como usar:
+
+Método básico
+
+python
+request.headers.get('Nome-Do-Cabeçalho')
+
+
+Acessar como dicionário
+
+python
+# Todas as formas funcionam:
+valor = request.headers.get('User-Agent')
+valor = request.headers['User-Agent']  # Cuidado: pode dar erro!
+
+
+Exemplos práticos:
+
+Detectar navegador
+
+python
+@app.route('/')
+def home():
+    user_agent = request.headers.get('User-Agent')
+    if 'Mobile' in user_agent:
+        return 'Você está no celular!'
+    else:
+        return 'Você está no computador!'
+
+
+API com autenticação
+
+python
+@app.route('/api/dados')
+def api_dados():
+    token = request.headers.get('Authorization')
+    if not token:
+        return 'Token necessário!', 401
+    return 'Dados secretos!'
+
+
+Detectar idioma
+
+python
+@app.route('/')
+def home():
+    idioma = request.headers.get('Accept-Language')
+    if 'pt' in idioma:
+        return 'Olá!'
+    else:
+        return 'Hello!'
+
+
+Cabeçalhos comuns:
+
+| Cabeçalho         | O que contém 
+----------------------------------------------
+| `User-Agent`      | Navegador/Sistema 
+| `Authorization`   | Token de acesso 
+| `Content-Type`    | Tipo de dados 
+| `Accept-Language` | Idioma preferido 
+| `X-Forwarded-For` | IP do usuário 
+
+Exemplo completo:
+
+python
+@app.route('/info')
+def info():
+    navegador = request.headers.get('User-Agent')
+    ip = request.headers.get('X-Forwarded-For')
+    idioma = request.headers.get('Accept-Language')
+    
+    return f'''
+    Navegador: {navegador}
+    IP: {ip}
+    Idioma: {idioma}
+    '''
+
+
+Resumo:
+- Pega informações técnicas da requisição
+- Útil para autenticação (tokens)
+- Detecta dispositivo e idioma
+- Mesma sintaxe do `request.args` e `request.form`

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../static/home.css" />
+    <title>Home</title>
+  </head>
+
+  <body>
+    <div id="container">
+      <h1>Informações da Sessão.</h1>
+      <p>Login Realizado com Sucesso !</p>
+      <p><strong>tentativas de login falhas</strong> {{erros}}</p>
+      <h2>Parametros da URL(Query Params/ Args)</h2>
+      <table border="1" class="tabela-tentativas">
+        <tr>
+          <td style="padding: 10px; text-align: left">Tentativas</td>
+          <td style="padding: 10px; text-align: right">{{ erros }}</td>
+        </tr>
+      </table>
+    </div>
+    
+    <a href="/" id="sair">Sair</a>
+  </body>
+</html>

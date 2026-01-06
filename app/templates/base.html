@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head_extra %}
+    
+    {% endblock %}
+</head>
+<body class="tema_padrão {% block body_class %}  {% endblock %}">
+
+    {% include 'header.html' %}
+
+    <main class="content-wrapper">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'footer.html' %}
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

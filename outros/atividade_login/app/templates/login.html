@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <!-- Define a codificação de caracteres para suportar acentos (como ç, ã). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Configura a página para ser responsiva e se adaptar bem a celulares. -->
+    <title>Login</title>
+    <!-- O texto que aparece na aba do navegador. -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Conecta esta página ao arquivo de estilos CSS que define a aparência. -->
+</head>
+<body>
+    <div class="container">
+        <!-- O bloco principal (a caixa branca) que centraliza o conteúdo na tela. -->
+        <h1>Login</h1>
+        <!-- O título grande da página. -->
+
+        {% if erro %}
+        <!-- Este é um comando do Flask: Se a variável 'erro' existe (foi enviada pelo Python): -->
+        <p class="error-message">
+            <!-- Mostra esta mensagem de erro. -->
+            Informações incorretas!! Tente novamente.
+        </p>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <!-- Cria o formulário. 'method="POST"' diz que ele vai ENVIAR dados ao servidor. -->
+            <!-- 'action' diz que os dados devem ser enviados de volta para a função 'login' no Python. -->
+            <div class="form-group">
+                <!-- Agrupa o rótulo e o campo de email. -->
+                <label for="email">Email:</label>
+                <!-- Rótulo (o texto "Email:") para o campo. -->
+                <input type="email" id="email" name="email" placeholder="Digite seu email" required>
+                <!-- Campo para digitar o email. 'name="email"' é o que o Python usa para pegar o valor. -->
+                <!-- 'required' impede o envio do formulário se o campo estiver vazio. -->
+            </div>
+            <div class="form-group">
+                <!-- Agrupa o rótulo e o campo de senha. -->
+                <label for="senha">Senha:</label>
+                <!-- Rótulo (o texto "Senha:") para o campo. -->
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                <!-- Campo para digitar a senha. O tipo 'password' esconde os caracteres. -->
+            </div>
+            
+            <button type="submit">Entrar</button>
+            <!-- O botão que, quando clicado, envia os dados do formulário (submit). -->
+        </form>
+    </div>
+</body>
+</html

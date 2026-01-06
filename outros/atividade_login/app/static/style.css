@@ -1,0 +1,205 @@
+/* app/static/style.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+/* Baixa a fonte 'Roboto' da internet para usar no site. */
+
+/* Estilos Globais e Centralização */
+body {
+    font-family: 'Roboto', sans-serif;
+    /* Usa a fonte Roboto em todo o texto. */
+    background-color: #ffb0b0; /* Fundo mais claro */
+    /* Define uma cor de fundo bem clarinha para a página. */
+    display: flex;
+    /* Liga o sistema de organização Flexbox para ajudar a centralizar. */
+    justify-content: center;
+    align-items: center;
+    /* Centraliza o conteúdo principal (container) no meio da tela. */
+    min-height: 100vh;
+    /* Garante que o fundo ocupe toda a altura da tela. */
+    margin: 0;
+    /* Remove margens extras padrão do navegador. */
+    box-sizing: border-box;
+    /* Faz o tamanho dos elementos ser calculado de forma mais fácil (incluindo padding). */
+}
+
+/* Container Principal (Caixa de Login/Home) */
+.container {
+    background-color: #fc9d9d;
+    /* Fundo branco para a caixa principal (onde está o formulário). */
+    padding: 30px 40px; /* Mais espaço interno */
+    /* Espaçamento interno da caixa. */
+    border-radius: 8px;
+    /* Deixa os cantos da caixa suavemente arredondados. */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    /* Adiciona uma sombra suave para dar profundidade. */
+    text-align: center;
+    /* Centraliza o texto dentro da caixa. */
+    width: 100%;
+    /* Ocupa toda a largura disponível. */
+    max-width: 400px; /* Largura máxima para dar o aspecto de caixa */
+    /* Limita o tamanho máximo da caixa. */
+}
+
+/* Título */
+h1 {
+    color: #5f2929;
+    /* Cor preta para os títulos principais. */
+    margin-bottom: 25px;
+    /* Espaço abaixo do título. */
+}
+
+/* Formulário e Campos de Entrada */
+.form-group {
+    text-align: left;
+    /* Alinha o texto (como os rótulos) à esquerda. */
+    margin-bottom: 20px;
+    /* Espaço abaixo de cada grupo de campo (rótulo + input). */
+}
+
+label {
+    display: block;
+    /* Faz o rótulo ocupar uma linha inteira. */
+    font-weight: bold;
+    /* Deixa o texto do rótulo em negrito. */
+    margin-bottom: 8px;
+    /* Espaço entre o rótulo e o campo de digitação. */
+    color: #8b3636;
+    /* Cor preta para o texto do rótulo. */
+}
+
+input[type="email"], input[type="password"] {
+    width: 100%;
+    /* Faz o campo de digitação ocupar 100% da largura disponível. */
+    padding: 10px 15px;
+    /* Espaçamento interno nos campos. */
+    border: 1px solid #ddd;
+    /* Borda cinza clara ao redor do campo. */
+    border-radius: 4px;
+    /* Cantos arredondados para os campos. */
+    box-sizing: border-box;
+    /* Mantém a largura de 100% correta mesmo com o padding. */
+    font-size: 16px;
+    /* Tamanho da letra dentro do campo. */
+    transition: border-color 0.3s;
+    /* Prepara para uma transição suave de cor da borda. */
+}
+
+input[type="email"]:focus, input[type="password"]:focus {
+    /* O que acontece quando o campo está selecionado (clicado): */
+    border-color: #4CAF50; /* Cor de foco verde/sucesso */
+    /* Muda a cor da borda para verde. */
+    outline: none;
+    /* Remove o contorno padrão do navegador. */
+}
+
+/* Botão Entrar */
+button, .btn {
+    width: 100%;
+    /* Faz o botão ocupar toda a largura. */
+    padding: 12px;
+    /* Espaçamento interno no botão. */
+    border: none;
+    /* Remove a borda padrão. */
+    background-color: #ac3e3e; /* Cor escura azul */
+    /* Cor de fundo do botão. */
+    color: white;
+    /* Cor do texto do botão. */
+    font-size: 16px;
+    font-weight: bold;
+    /* Texto em negrito. */
+    border-radius: 4px;
+    /* Cantos arredondados no botão. */
+    cursor: pointer;
+    /* Muda o ícone do mouse para uma mão ao passar por cima. */
+    margin-top: 10px;
+    /* Espaço acima do botão. */
+    transition: background-color 0.3s;
+    /* Transição suave de cor ao passar o mouse. */
+    text-align: center;
+    /* Centraliza o texto dentro do botão (útil para links `a` estilizados como botões). */
+    text-decoration: none;
+    /* Remove sublinhado de links. */
+    display: block;
+    /* Faz o link ocupar uma linha inteira (útil para links `a` estilizados como botões). */
+}
+
+button:hover, .btn:hover {
+    /* O que acontece quando o mouse passa sobre o botão: */
+    background-color: #ff9090;
+    /* Muda a cor de fundo para um tom mais claro de azul. */
+}
+
+/* Mensagem de Erro */
+.error-message {
+    color: #d9534f; /* Vermelho para erro */
+    /* Cor vermelha para o texto de erro. */
+    font-weight: bold;
+    /* Texto em negrito. */
+    margin-bottom: 20px;
+    padding: 10px;
+    /* Espaçamento interno. */
+    border: 1px solid #d9534f;
+    /* Borda vermelha. */
+    border-radius: 4px;
+    background-color: #fdd;
+    /* Fundo levemente avermelhado. */
+}
+
+/* Estilos para a Tabela de Informações (home.html) */
+table {
+    width: 100%;
+    /* Tabela ocupa toda a largura. */
+    border-collapse: collapse;
+    /* Remove o espaço entre as bordas das células. */
+    margin-top: 15px;
+    text-align: left;
+    /* Alinha o texto dentro da tabela à esquerda. */
+    font-size: 14px;
+}
+
+th, td {
+    padding: 10px;
+    /* Espaçamento interno das células. */
+    border-bottom: 1px solid #eee;
+    /* Linha cinza clara embaixo de cada linha. */
+}
+
+th {
+    background-color: #f9f9f9;
+    /* Fundo cinza claro para os cabeçalhos das colunas. */
+    font-weight: bold;
+    /* Texto do cabeçalho em negrito. */
+    color: #000000;
+    /* Cor preta para o texto do cabeçalho. */
+}
+
+/* Estilo para a linha de sucesso */
+.success-line {
+    font-weight: bold;
+    /* Texto de sucesso em negrito. */
+    color: #4CAF50; /* Verde para sucesso */
+    /* Cor verde para a mensagem de sucesso. */
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    /* Estilo para os títulos dentro da página home (ex: "Cabeçalhos"). */
+    color: #333;
+}
+
+/* Botão Sair/Logout na home.html */
+.logout-btn {
+    background-color: #ee6262;
+    /* Cor azul escura diferente para o botão Sair. */
+    margin-top: 30px;
+    /* Espaço grande acima do botão Sair. */
+}
+
+.logout-btn:hover {
+    background-color: #ff8787;
+    /* Muda para um tom de azul/roxo ao passar o mouse. */
+}
